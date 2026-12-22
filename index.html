@@ -967,7 +967,7 @@ function rapports(){
 }
 function params(){
  const c=S.cfg;
- return `<h2>Paramètres</h2><div class="card" style="max-width:560px"><div class="g"><label>Nom de l’entreprise<input id="c_nom" value="${esc(c.nom)}"></label><label>Adresse<input id="c_adr" value="${esc(c.adr)}"></label><label>Adresse (2e ligne)<input id="c_adr2" value="${esc(c.adr2??'Station Sénégal Pétrole Dakar (Sénégal)')}"></label><label>Téléphone<input id="c_tel" value="${esc(c.tel)}"></label><label>TVA (%) — 0 si non applicable<input id="c_tva" type="number" value="${c.tva}"></label><label>Slogan<input id="c_slg" value="${esc(c.slogan??'Vente de Matériaux de Construction')}"></label><label>NINEA / RCCM<input id="c_nin" value="${esc(c.ninea)}"></label><label>Gérant<input id="c_ger" value="${esc(c.gerant)}"></label></div><button class="p" onclick="S.cfg.nom=$('#c_nom').value;S.cfg.adr=$('#c_adr').value;S.cfg.tel=$('#c_tel').value;S.cfg.tva=+$('#c_tva').value||0;S.cfg.slogan=$('#c_slg').value;S.cfg.ninea=$('#c_nin').value;S.cfg.gerant=$('#c_ger').value;S.cfg.adr2=$('#c_adr2').value;save();render()">Enregistrer</button></div><div class="card" style="max-width:560px;margin-top:14px"><h3 style="margin-top:0">Logo</h3><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><img src="${LOGO}" alt="Logo" style="width:90px;height:90px;object-fit:contain;border:2px solid var(--bd);border-radius:12px;background:#fff"><div style="flex:1;min-width:0"><input id="logo_in" type="file" accept="image/*" onchange="pickLogo(this)" style="display:none"><button class="p" onclick="$('#logo_in').click()">📷 Changer le logo</button><p style="margin:8px 0 0;font-size:12.5px;color:var(--mu)">Le nouveau logo s’applique partout : connexion, menu, tableau de bord, factures, devis, bons, PDF, produits sans photo et icône de l’onglet.</p></div></div><button onclick="resetLogo()">Rétablir le logo d’origine</button></div><div class="card" style="max-width:560px;margin-top:14px"><h3 style="margin-top:0">Code d’accès</h3><div class="g"><label>Code actuel<input id="c_pin0" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><label>Nouveau code (4 à 8 chiffres)<input id="c_pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><label>Confirmer le nouveau code<input id="c_pin2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label></div><button class="p" onclick="setPin()">Changer le code</button><div id="pin_msg" style="margin-top:8px;font-weight:800"></div></div><div class="card" style="max-width:560px;margin-top:14px"><h3 style="margin-top:0">Sauvegarde</h3><div class="bar"><button class="p" onclick="expo()">Exporter les données</button><label style="margin:0">Importer une sauvegarde<input type="file" accept=".json" onchange="impo(this)"></label></div></div><p style="color:var(--mu)">Les données sont enregistrées dans ce navigateur. Pensez à exporter une sauvegarde régulièrement.</p><button class="d" onclick="askOk('Effacer TOUTES les données ?').then(o=>{if(o){localStorage.removeItem(K);location.reload()}})">Réinitialiser les données</button>`;
+ return `<h2>Paramètres</h2><div class="card" style="max-width:560px"><div class="g"><label>Nom de l’entreprise<input id="c_nom" value="${esc(c.nom)}"></label><label>Adresse<input id="c_adr" value="${esc(c.adr)}"></label><label>Adresse (2e ligne)<input id="c_adr2" value="${esc(c.adr2??'Station Sénégal Pétrole Dakar (Sénégal)')}"></label><label>Téléphone<input id="c_tel" value="${esc(c.tel)}"></label><label>TVA (%) — 0 si non applicable<input id="c_tva" type="number" value="${c.tva}"></label><label>Slogan<input id="c_slg" value="${esc(c.slogan??'Vente de Matériaux de Construction')}"></label><label>NINEA / RCCM<input id="c_nin" value="${esc(c.ninea)}"></label><label>Gérant<input id="c_ger" value="${esc(c.gerant)}"></label></div><button class="p" onclick="S.cfg.nom=$('#c_nom').value;S.cfg.adr=$('#c_adr').value;S.cfg.tel=$('#c_tel').value;S.cfg.tva=+$('#c_tva').value||0;S.cfg.slogan=$('#c_slg').value;S.cfg.ninea=$('#c_nin').value;S.cfg.gerant=$('#c_ger').value;S.cfg.adr2=$('#c_adr2').value;save();render()">Enregistrer</button></div><div class="card" style="max-width:560px;margin-top:14px"><h3 style="margin-top:0">Logo</h3><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><img src="${LOGO}" alt="Logo" style="width:90px;height:90px;object-fit:contain;border:2px solid var(--bd);border-radius:12px;background:#fff"><div style="flex:1;min-width:0"><input id="logo_in" type="file" accept="image/*" onchange="pickLogo(this)" style="display:none"><button class="p" onclick="$('#logo_in').click()">📷 Changer le logo</button><p style="margin:8px 0 0;font-size:12.5px;color:var(--mu)">Le nouveau logo s’applique partout : connexion, menu, tableau de bord, factures, devis, bons, PDF, produits sans photo et icône de l’onglet.</p></div></div><button onclick="resetLogo()">Rétablir le logo d’origine</button></div><div class="card" style="max-width:560px;margin-top:14px"><h3 style="margin-top:0">Code d’accès</h3><div class="g"><label>Code actuel<input id="c_pin0" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><label>Nouveau code (4 à 8 chiffres)<input id="c_pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><label>Confirmer le nouveau code<input id="c_pin2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label></div><button class="p" onclick="setPin()">Changer le code</button><div id="pin_msg" style="margin-top:8px;font-weight:800"></div></div>${sbCard()}<div class="card" style="max-width:560px;margin-top:14px"><h3 style="margin-top:0">Sauvegarde</h3><div class="bar"><button class="p" onclick="expo()">Exporter les données</button><label style="margin:0">Importer une sauvegarde<input type="file" accept=".json" onchange="impo(this)"></label></div></div><p style="color:var(--mu)">Les données sont enregistrées dans ce navigateur. Pensez à exporter une sauvegarde régulièrement.</p><button class="d" onclick="askOk('Effacer TOUTES les données ?').then(o=>{if(o){localStorage.removeItem(K);location.reload()}})">Réinitialiser les données</button>`;
 }
 let CART=[],PQ='',CQ='',PC=0,PR=0,PPAY=null,PM='Espèces',PK='';
 const cT=()=>CART.reduce((a,l)=>a+l.q*l.pu,0)*(1-PR/100)*(1+(+S.cfg.tva||0)/100);
@@ -1526,66 +1526,97 @@ function dHist(id){
  modal(`<h3>Historique du dépôt — ${esc(c.nom)}</h3><p style="margin:0 0 10px;color:var(--mu)">${[c.tel,c.adr].filter(Boolean).map(esc).join(' · ')}</p><div class="kp"><div class="card"><span>Total déposé</span><b>${fmt(dIn(id))}</b></div><div class="card"><span>Utilisé en achats</span><b>${fmt(dOut(id))}</b></div><div class="card"><span>Remboursé</span><b>${fmt(dRet(id))}</b></div><div class="card"><span>Solde disponible</span><b class="${s>0.5?'ok':'bad'}">${fmt(s)}</b></div></div><div class="tw hist"><table><thead><tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>i==4?`<td class="a">${x}</td>`:`<td data-l="${H[i]}">${x}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="5">Aucune opération.</td></tr>`}</tbody></table></div><div class="noprint" style="margin-top:12px"><button class="p" onclick="closeM();dOpen(${id})">🛒 Acheter avec ce solde</button> <button onclick="window.print()">Imprimer</button> <button onclick="closeM()">Fermer</button></div>`);
 }
 </script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
-import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+<script>
+/* Synchronisation Supabase */
+const SB_DEF={url:'https://mkntpsbnlexedmbgbnjg.supabase.co',key:'sb_publishable_1K3iECJAtRxMUNlZS3T_Fw_VhhUsxeJ',code:'',on:false,maj:0,der:''};
+let SB={...SB_DEF},SB_ETAT='Désactivée',SB_BUSY=false;
+try{Object.assign(SB,JSON.parse(localStorage.getItem('qgtf_sb'))||{})}catch(e){}
+/* ancien projet inaccessible : reprendre le nouveau */
+if(SB.url.includes('vfyzcnfsxpehphgipbqa'))Object.assign(SB,{url:SB_DEF.url,key:SB_DEF.key,on:false,maj:0,der:''});
+const sbKeep=()=>localStorage.setItem('qgtf_sb',JSON.stringify(SB));
+const SB_SQL=`create table if not exists public.qgtf_sync (code text primary key, data text not null, maj bigint not null);
+alter table public.qgtf_sync enable row level security;
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDjNqfxVaowWK8Js3vHSrwttjKe8Pp4ch8",
-  authDomain: "qgtf-1721.firebaseapp.com",
-  projectId: "qgtf-1721",
-  storageBucket: "qgtf-1721.firebasestorage.app",
-  messagingSenderId: "655499493529",
-  appId: "1:655499493529:web:efe2d62618c802a700b808"
-};
+create or replace function public.qgtf_lire(p_code text, p_maj bigint) returns jsonb
+language sql security definer set search_path = '' as $$
+  select jsonb_build_object('maj', maj, 'data', case when maj = p_maj then null else data end)
+  from public.qgtf_sync where code = p_code
+$$;
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const refDoc = doc(db, "qgtf-data", "principal");
+create or replace function public.qgtf_ecrire(p_code text, p_data text, p_maj bigint) returns bigint
+language plpgsql security definer set search_path = '' as $$
+declare n bigint := (extract(epoch from clock_timestamp()) * 1000)::bigint; r bigint;
+begin
+  if length(p_code) < 16 then raise exception 'code trop court'; end if;
+  if p_maj = 0 then
+    insert into public.qgtf_sync values (p_code, p_data, n) on conflict do nothing returning maj into r;
+  else
+    update public.qgtf_sync set data = p_data, maj = greatest(n, maj + 1)
+    where code = p_code and maj = p_maj returning maj into r;
+  end if;
+  return r;
+end $$;
 
-const K = "qgtf_v1";                 // données du logiciel
-const B = "qgtf_sync_base";          // dernière version synchronisée avec le cloud
-const BK = "qgtf_backup_avant_sync"; // copie de sécurité avant remplacement
-const loc = () => localStorage.getItem(K);
-const base = () => localStorage.getItem(B);
-const setBase = v => { try { localStorage.setItem(B, v); } catch (e) {} };
-let ready = false, pushing = false;
+grant execute on function public.qgtf_lire(text, bigint), public.qgtf_ecrire(text, text, bigint) to anon;`;
 
-async function push(v) {
-  if (pushing) return;
-  pushing = true;
-  try { await setDoc(refDoc, { qgtf_v1: v, maj: Date.now() }); setBase(v); } catch (e) {}
-  pushing = false;
+function sbEtat(t){SB_ETAT=t;const e=document.getElementById('sb_etat');if(e)e.textContent=t}
+async function sbRpc(fn,body){
+  const r=await fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status==404?'Base non préparée : exécutez le script SQL ci-dessous.':r.status==401?'Clé ou autorisation refusée.':'Erreur Supabase '+r.status);
+  return r.json();
 }
-
-function take(cloud) {
-  try {
-    const l = loc();
-    if (l) localStorage.setItem(BK, l);
-    localStorage.setItem(K, cloud);
-    setBase(cloud);
-  } catch (e) { return; }
-  location.reload();
+function sbOk(data,maj){
+  localStorage.setItem('qgtf_sb_base',data);SB.maj=maj;SB.der=new Date().toLocaleString('fr-FR');sbKeep();
 }
-
-onSnapshot(refDoc, snap => {
-  if (snap.metadata.fromCache || snap.metadata.hasPendingWrites) return;
-  const cloud = snap.exists() ? snap.data().qgtf_v1 : null;
-  const l = loc(), b = base();
-  if (!cloud) { ready = true; if (l) push(l); return; }
-  if (cloud === l) { setBase(cloud); ready = true; return; }
-  if (!l) { take(cloud); return; }
-  if (b !== null && l === b) { take(cloud); return; }
-  if (b !== null && cloud === b) { ready = true; push(l); return; }
-  if (confirm("Les données en ligne sont différentes de celles de cet appareil.\n\nOK = utiliser les données en ligne\nAnnuler = garder celles de cet appareil et remplacer les données en ligne")) take(cloud);
-  else { ready = true; push(l); }
-}, () => {});
-
-setInterval(() => {
-  if (!ready) return;
-  const l = loc();
-  if (l && l !== base()) push(l);
-}, 3000);
+async function sbPush(data,maj){
+  const n=await sbRpc('qgtf_ecrire',{p_code:SB.code,p_data:data,p_maj:maj});
+  if(n)sbOk(data,n);
+}
+async function sbSync(){
+  if(!SB.on||SB_BUSY)return;
+  SB_BUSY=true;
+  try{
+    const c=await sbRpc('qgtf_lire',{p_code:SB.code,p_maj:SB.maj});
+    const l=localStorage.getItem('qgtf_v1')||JSON.stringify(S),base=localStorage.getItem('qgtf_sb_base');
+    if(!SB.on)return;
+    if(!c)await sbPush(l,0);
+    else if(c.data===null){if(l!==base)await sbPush(l,c.maj)}
+    else if(c.data===l)sbOk(l,c.maj);
+    else if(l===base||confirm('Les données Supabase sont différentes de celles de cet appareil.\n\nOK = utiliser les données Supabase\nAnnuler = garder celles de cet appareil et remplacer celles de Supabase')){
+      localStorage.setItem('qgtf_backup_avant_sync',l);
+      localStorage.setItem('qgtf_v1',c.data);
+      sbOk(c.data,c.maj);location.reload();return;
+    }else await sbPush(l,c.maj);
+    sbEtat('Connectée. Dernier échange : '+SB.der);
+  }catch(e){sbEtat(e instanceof TypeError?'Hors ligne ou projet injoignable. Nouvel essai automatique.':e.message)}
+  finally{SB_BUSY=false}
+}
+function sbOn(){
+  const v=i=>document.getElementById(i).value.trim();
+  const url=v('sb_url').replace(/\/+$/,''),key=v('sb_key'),code=v('sb_code');
+  if(!/^https:\/\/.+/.test(url)||!key)return sbEtat('Renseignez l’URL du projet et la clé publique.');
+  if(/^sb_secret_/.test(key))return sbEtat('N’utilisez jamais la clé secrète ici.');
+  if(code.length<16)return sbEtat('Le code de synchronisation doit avoir au moins 16 caractères.');
+  Object.assign(SB,{url,key,code,on:true,maj:0,der:''});
+  localStorage.removeItem('qgtf_sb_base');sbKeep();sbEtat('Connexion…');sbSync();
+}
+function sbOff(){if(!SB.on)return;SB.on=false;sbKeep();location.reload()}
+function sbGen(){
+  document.getElementById('sb_code').value=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function sbCopy(t,quoi){navigator.clipboard.writeText(t).then(()=>sbEtat(quoi+' copié.'),()=>sbEtat('Copie impossible : sélectionnez le texte à la main.'))}
+function sbCard(){
+  const champ=(id,label,val,type)=>`<label>${label}<input id="${id}" type="${type||'text'}" value="${esc(val)}" autocomplete="off" spellcheck="false"></label>`;
+  return `<div class="card" style="max-width:560px;margin-top:14px"><h3 style="margin-top:0">Synchronisation Supabase</h3>
+  <p style="font-weight:800" role="status">État : <span id="sb_etat">${esc(SB_ETAT)}</span></p>
+  <div class="g">${champ('sb_url','URL du projet',SB.url)}${champ('sb_key','Clé publique (publishable)',SB.key)}${champ('sb_code','Code secret de synchronisation',SB.code,'password')}</div>
+  <p style="font-size:12.5px;color:var(--mu)">Utilisez le même code sur tous vos appareils et gardez-le secret.</p>
+  <div class="bar"><button class="p" onclick="sbOn()">Activer et synchroniser</button><button onclick="sbOff()">Désactiver</button><button onclick="sbGen()">Générer un code</button><button onclick="sbCopy(document.getElementById('sb_code').value,'Code')">Copier le code</button></div>
+  <details><summary>Préparer la base (une seule fois)</summary><p style="font-size:12.5px">Dans Supabase, ouvrez SQL Editor, collez ce script puis cliquez sur Run.</p><button onclick="sbCopy(SB_SQL,'Script')">Copier le script SQL</button><pre style="max-height:180px;overflow:auto;font-size:11px">${esc(SB_SQL)}</pre></details></div>`;
+}
+if(SB.on)SB_ETAT='Connexion…';
+setTimeout(sbSync,1000);setInterval(sbSync,10000);
+</script>
 <script>
   function cacherReset(){
     document.querySelectorAll('button').forEach(b => {
